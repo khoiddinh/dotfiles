@@ -143,7 +143,7 @@ Signs your commits and tags so GitHub shows them as **Verified**, with a macOS p
 First, clone the repo:
 
 ```
-git clone https://github.com/YOUR_USERNAME/dotfiles.git ~/dotfiles
+git clone git@github.com:khoiddinh/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./install.sh
 ```
