@@ -158,7 +158,7 @@ chmod +x install.sh
 Restart your terminal after installation. 
 **Note that you should use terminal from the Ghostty App for all the features to take effect.**
 
-**Re-running install.sh is safe (if you want to change any flags or configs).**
+**Re-running install.sh is safe.** See [Making Changes & Updating](#making-changes--updating) for when you need to and how to update everything.
 
 ---
 
@@ -381,9 +381,41 @@ git commit --no-gpg-sign
 
 ---
 
-## Updating
+## Making Changes & Updating
 
-To pull the latest changes and re-apply them:
+Every config is a **symlink** back into this repo, so editing `~/.zshrc` and editing `~/dotfiles/zsh/zshrc` is the same thing. Make a change, reload, and commit it from `~/dotfiles`.
+
+### Editing a config (no re-run needed)
+
+| Config | Repo file | Apply the change |
+|---|---|---|
+| Zsh | `zsh/zshrc`, `zsh/zprofile` | `exec zsh` (or open a new tab) |
+| Starship prompt | `starship/starship.toml` | Instant, on the next prompt |
+| Ghostty | `ghostty/config` | `Cmd + Shift + ,` to reload, or restart Ghostty |
+| Neovim (NvChad) | `nvim/` | Restart `nvim` |
+| Git | `git/gitconfig.template` | Re-run with your `--git` flags (see below) |
+
+Then save it to the repo:
+
+```
+cd ~/dotfiles
+git add -A
+git commit -m "Describe your change"
+git push
+```
+
+Machine-specific settings (work aliases, tokens, paths) go in `~/.zsh_custom`, not the repo. It's sourced at the end of `zshrc` and never committed.
+
+### When you do need to re-run `install.sh`
+
+- You added or removed something in the `Brewfile`
+- You pulled changes that add a new config or tool
+- You edited `git/gitconfig.template`, or want to change your git name, email, or GPG key
+- You're setting up a new machine
+
+Re-running is safe. Configs that are already linked are skipped, and anything that would be replaced is first moved to `<file>.bak.<timestamp>`.
+
+### Pulling the latest version of these dotfiles
 
 ```
 cd ~/dotfiles
@@ -391,13 +423,56 @@ git pull
 ./install.sh
 ```
 
-If you're using the git config, re-run with your flags:
+**If you use the git config, always pass your flags.** Running `./install.sh` without `--git` leaves your current `~/.gitconfig` as-is, so changes to the template won't be applied:
 
 ```
 ./install.sh --git --git-name "Your Name" --git-email "you@example.com"
 ```
 
-Add `--gpg-key YOUR_KEY_ID` to that command if you're using commit signing.
+Add `--gpg-key YOUR_KEY_ID` if you use commit signing. Leaving it off turns signing **off**, because the git config is regenerated from the template every time.
+
+### Updating tools and plugins
+
+`install.sh` installs things that are missing. Some components also need their own update command:
+
+| What | How to update |
+|---|---|
+| Homebrew packages (`Brewfile`) | `./install.sh` upgrades them, or `brew update && brew upgrade` for everything |
+| Oh My Zsh | `omz update` |
+| Zsh plugins (autosuggestions, syntax highlighting, fzf-tab) | `for p in ~/.oh-my-zsh/custom/plugins/*/; do git -C "$p" pull; done` (the installer skips them once cloned) |
+| NvChad + Neovim plugins | In `nvim`: `:Lazy sync` |
+| Language servers / formatters | In `nvim`: `:MasonUpdate`, then `U` inside `:Mason` |
+
+`:Lazy sync` updates `nvim/lazy-lock.json`, which pins every plugin to an exact version. Commit it so other machines get the same versions. If an update breaks something, check out the previous `lazy-lock.json` and run `:Lazy restore`.
+
+### Adding a new config file to the repo
+
+1. Move the file into the repo, e.g. `mv ~/.config/foo/config ~/dotfiles/foo/config`
+2. Add a link line to `main()` in `install.sh`:
+   ```
+   link "$DOTFILES_DIR/foo/config" "$HOME/.config/foo/config"
+   ```
+3. Run `./install.sh`, then commit.
+
+For a new Homebrew package, add a `brew "name"` (or `cask "name"`) line to the `Brewfile` and re-run.
+
+### Undoing a change
+
+- **Bad edit:** `git diff` to see it, `git checkout -- <file>` to throw it away, or `git revert <commit>` once it's committed.
+- **Lost a config the installer replaced:** it's next to the original as `<file>.bak.<timestamp>`. Remove the symlink and rename the backup back:
+  ```
+  rm ~/.zshrc
+  mv ~/.zshrc.bak.20260101120000 ~/.zshrc
+  ```
+
+### Starting Neovim over from scratch
+
+If NvChad gets into a bad state, delete its plugins and cache and they'll reinstall on the next launch. This keeps your config, since that lives in the repo:
+
+```
+rm -rf ~/.local/share/nvim ~/.local/state/nvim ~/.cache/nvim
+nvim
+```
 
 ---
 
