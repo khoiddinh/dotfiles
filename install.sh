@@ -240,18 +240,6 @@ clone_omz_plugin() {
   fi
 }
 
-install_lunarvim() {
-  if command -v lvim >/dev/null 2>&1; then
-    log "LunarVim already installed"
-    return 0
-  fi
-
-  log "Installing LunarVim"
-  LV_BRANCH='release-1.4/neovim-0.9' \
-    bash <(curl -s https://raw.githubusercontent.com/LunarVim/LunarVim/release-1.4/neovim-0.9/utils/installer/install.sh) \
-    -y --no-install-dependencies
-}
-
 main() {
   ensure_homebrew
 
@@ -267,7 +255,6 @@ main() {
 
   adopt_if_missing "$DOTFILES_DIR/zsh/zshrc" "$HOME/.zshrc"
   adopt_if_missing "$DOTFILES_DIR/zsh/zprofile" "$HOME/.zprofile"
-  adopt_if_missing "$DOTFILES_DIR/lvim/config.lua" "$HOME/.config/lvim/config.lua"
 
   # Generate starship config if missing
   if [ ! -e "$DOTFILES_DIR/starship/starship.toml" ] && command -v starship >/dev/null 2>&1; then
@@ -296,9 +283,9 @@ main() {
   link "$DOTFILES_DIR/ghostty/config" \
     "$HOME/.config/ghostty/config"
 
-  install_lunarvim
-  [ -f "$DOTFILES_DIR/lvim/config.lua" ] && \
-    link "$DOTFILES_DIR/lvim/config.lua" "$HOME/.config/lvim/config.lua"
+  # NvChad: plugins (incl. NvChad itself) bootstrap via lazy.nvim on first launch
+  log "Linking Neovim (NvChad)"
+  link "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
 
   # Optional Git setup
   if [ "$ENABLE_GIT" -eq 1 ]; then

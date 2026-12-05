@@ -8,7 +8,7 @@ brew "lazygit"
 brew "neovim"
 brew "starship"
 
-# LunarVim prereqs
+# Neovim / NvChad prereqs
 brew "node"
 brew "python"
 brew "ripgrep"

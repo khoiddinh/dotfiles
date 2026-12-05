@@ -24,7 +24,7 @@ A complete macOS dev environment with auto-installer.
     <td align="center" width="50%">
       <img src="screenshots/lvim.png" alt="Editor"/>
       <br/>
-      <em>LunarVim with syntax highlighting and file explorer</em>
+      <em>Neovim (NvChad) with syntax highlighting and file explorer</em>
     </td>
   </tr>
   <tr>
@@ -63,8 +63,9 @@ A complete macOS dev environment with auto-installer.
 - Starship prompt
 - fastfetch on startup
 
-### Editor — LunarVim
-- Neovim + LunarVim (release 1.4)
+### Editor — Neovim (NvChad)
+- Neovim + [NvChad](https://nvchad.com) (v2.5), Catppuccin theme with transparency
+- Plugins install automatically on first `nvim` launch
 - ripgrep, node, python, rust toolchains
 
 ### Python
@@ -409,7 +410,7 @@ dotfiles/
   zsh/
   ghostty/
   starship/
-  lvim/
+  nvim/
   git/
 ```
 
