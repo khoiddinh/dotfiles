@@ -397,6 +397,29 @@ To update the installed tools themselves (Homebrew packages, Oh My Zsh, zsh plug
 ./update.sh
 ```
 
+### Automatic update check
+
+Once a day, opening a terminal fetches this repo in the background. When there are new commits, the next terminal lists them and asks:
+
+```
+dotfiles: 3 new commits on origin/main
+  a1b2c3d Add lazydocker
+  ...
+Pull and update now? [y/N]
+```
+
+Answering `y` pulls the commits, re-runs `install.sh`, and updates the tools. Answering no (the default) skips those commits; you'll be asked again only when newer ones arrive. Nothing is pulled without your answer, and if your copy has local changes or has diverged, it tells you instead of pulling.
+
+To do the same by hand: `./update.sh --pull`.
+
+Settings go in `~/.zsh_custom` (not committed, so they only affect your machine):
+
+| Setting | Effect |
+|---|---|
+| `export DOTFILES_UPDATE_CHECK=0` | Turn the check off |
+| `export DOTFILES_AUTO_PULL=1` | Pull and update without asking |
+| `export DOTFILES_FETCH_HOURS=24` | How often to fetch in the background |
+
 ---
 
 ## Structure
