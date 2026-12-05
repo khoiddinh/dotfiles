@@ -158,7 +158,7 @@ chmod +x install.sh
 Restart your terminal after installation. 
 **Note that you should use terminal from the Ghostty App for all the features to take effect.**
 
-**Re-running install.sh is safe (if you want to change any flags or configs).**
+**Re-running install.sh is safe.** See [Updating](#updating).
 
 ---
 
@@ -383,21 +383,19 @@ git commit --no-gpg-sign
 
 ## Updating
 
-To pull the latest changes and re-apply them:
+**Re-running `install.sh` is always safe.** Configs that are already linked are skipped, and anything that would be replaced is backed up to `<file>.bak.<timestamp>` first. Re-run it when:
+
+- You pulled new changes to this repo (`git pull`)
+- You added or removed something in the `Brewfile`
+- You want to change your git name/email or GPG key (pass your `--git` flags again; leaving out `--gpg-key` turns signing off)
+
+Editing an existing config doesn't need a re-run: they're symlinked, so changes apply as soon as you reload the app.
+
+To update the installed tools themselves (Homebrew packages, Oh My Zsh, zsh plugins, Neovim plugins), run:
 
 ```
-cd ~/dotfiles
-git pull
-./install.sh
+./update.sh
 ```
-
-If you're using the git config, re-run with your flags:
-
-```
-./install.sh --git --git-name "Your Name" --git-email "you@example.com"
-```
-
-Add `--gpg-key YOUR_KEY_ID` to that command if you're using commit signing.
 
 ---
 
@@ -406,6 +404,7 @@ Add `--gpg-key YOUR_KEY_ID` to that command if you're using commit signing.
 ```
 dotfiles/
   install.sh
+  update.sh
   Brewfile
   zsh/
   ghostty/
