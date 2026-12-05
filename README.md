@@ -22,7 +22,7 @@ A complete macOS dev environment with auto-installer.
       <em>Fancy prompt with git branch and language context</em>
     </td>
     <td align="center" width="50%">
-      <img src="screenshots/lvim.png" alt="Editor"/>
+      <img src="screenshots/nvim.png" alt="Editor"/>
       <br/>
       <em>Neovim (NvChad) with syntax highlighting and file explorer</em>
     </td>
@@ -396,6 +396,29 @@ To update the installed tools themselves (Homebrew packages, Oh My Zsh, zsh plug
 ```
 ./update.sh
 ```
+
+### Automatic update check
+
+Once a day, opening a terminal fetches this repo in the background (only while it's on `main`; on other branches the check is off). When there are new commits, the next terminal lists them and asks:
+
+```
+dotfiles: 3 new commits on origin/main
+  a1b2c3d Add lazydocker
+  ...
+Pull and update now? [y/N]
+```
+
+Answering `y` pulls the commits, re-runs `install.sh`, and updates the tools. Answering no (the default) skips those commits; you'll be asked again only when newer ones arrive. Nothing is pulled without your answer, and if your copy has local changes or has diverged, it tells you instead of pulling.
+
+To do the same by hand: `./update.sh --pull`.
+
+You can modify this behavior in `~/.zsh_custom`:
+
+| Setting | Effect |
+|---|---|
+| `export DOTFILES_UPDATE_CHECK=0` | Turn the check off |
+| `export DOTFILES_AUTO_PULL=1` | Pull and update without asking |
+| `export DOTFILES_FETCH_HOURS=24` | How often to fetch in the background |
 
 ---
 

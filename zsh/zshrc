@@ -128,3 +128,9 @@ if command -v pyenv >/dev/null 2>&1; then
 fi
 [ -f "$HOME/.zsh_custom" ] && source "$HOME/.zsh_custom"
 
+# Dotfiles update check (after .zsh_custom so its settings apply).
+# ${(%):-%x}:A resolves the ~/.zshrc symlink back to this repo.
+_dotfiles_update="${${(%):-%x}:A:h}/dotfiles-update.zsh"
+[ -f "$_dotfiles_update" ] && source "$_dotfiles_update"
+unset _dotfiles_update
+
