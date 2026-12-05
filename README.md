@@ -412,7 +412,7 @@ Answering `y` pulls the commits, re-runs `install.sh`, and updates the tools. An
 
 To do the same by hand: `./update.sh --pull`.
 
-Settings go in `~/.zsh_custom` (not committed, so they only affect your machine):
+You can modify this behavior in `~/.zsh_custom`:
 
 | Setting | Effect |
 |---|---|
