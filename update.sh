@@ -20,6 +20,13 @@ usage() {
 # diverged branch rather than merging. Sets PULLED=1 if it pulled.
 pull_repo() {
   local yes="$1"
+  local branch
+  branch=$(git -C "$DOTFILES_DIR" symbolic-ref --short -q HEAD || true)
+  if [ "$branch" != main ]; then
+    log "On branch '${branch:-detached}', not main; skipping pull"
+    return 0
+  fi
+
   local upstream
   if ! upstream=$(git -C "$DOTFILES_DIR" rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null); then
     log "This branch has no upstream; skipping pull"

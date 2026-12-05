@@ -22,7 +22,7 @@ A complete macOS dev environment with auto-installer.
       <em>Fancy prompt with git branch and language context</em>
     </td>
     <td align="center" width="50%">
-      <img src="screenshots/lvim.png" alt="Editor"/>
+      <img src="screenshots/nvim.png" alt="Editor"/>
       <br/>
       <em>Neovim (NvChad) with syntax highlighting and file explorer</em>
     </td>
@@ -399,7 +399,7 @@ To update the installed tools themselves (Homebrew packages, Oh My Zsh, zsh plug
 
 ### Automatic update check
 
-Once a day, opening a terminal fetches this repo in the background. When there are new commits, the next terminal lists them and asks:
+Once a day, opening a terminal fetches this repo in the background (only while it's on `main`; on other branches the check is off). When there are new commits, the next terminal lists them and asks:
 
 ```
 dotfiles: 3 new commits on origin/main
