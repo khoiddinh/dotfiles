@@ -240,6 +240,49 @@ clone_omz_plugin() {
   fi
 }
 
+# Clear leftover Neovim plugins/state/cache so NvChad starts clean.
+# Only runs when ~/.config/nvim isn't already linked to this repo, so
+# re-running the installer won't wipe NvChad's installed plugins.
+# An existing ~/.config/nvim is not deleted here: link() backs it up.
+reset_nvim_state() {
+  local cfg="$HOME/.config/nvim"
+  if [ -L "$cfg" ] && [ "$(readlink "$cfg")" = "$DOTFILES_DIR/nvim" ]; then
+    return 0
+  fi
+
+  local dir
+  for dir in "$HOME/.local/share/nvim" "$HOME/.local/state/nvim" "$HOME/.cache/nvim"; do
+    if [ -e "$dir" ]; then
+      log "Removing old Neovim data: $dir"
+      rm -rf "$dir"
+    fi
+  done
+}
+
+# Remove a previous LunarVim install (replaced by NvChad).
+# Safe to rerun: does nothing once everything is gone.
+remove_lunarvim() {
+  local launcher="$HOME/.local/bin/lvim"
+  # Only remove the launcher if it is LunarVim's, not some other "lvim".
+  if [ -f "$launcher" ] && grep -q "LUNARVIM" "$launcher"; then
+    log "Removing LunarVim launcher: $launcher"
+    rm -f "$launcher"
+  fi
+
+  local dir
+  for dir in \
+    "$HOME/.config/lvim" \
+    "$HOME/.local/share/lunarvim" \
+    "$HOME/.local/share/lvim" \
+    "$HOME/.local/state/lvim" \
+    "$HOME/.cache/lvim"; do
+    if [ -e "$dir" ] || [ -L "$dir" ]; then
+      log "Removing LunarVim data: $dir"
+      rm -rf "$dir"
+    fi
+  done
+}
+
 main() {
   ensure_homebrew
 
@@ -285,6 +328,8 @@ main() {
 
   # NvChad: plugins (incl. NvChad itself) bootstrap via lazy.nvim on first launch
   log "Linking Neovim (NvChad)"
+  remove_lunarvim
+  reset_nvim_state
   link "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
 
   # Optional Git setup
